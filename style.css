@@ -154,6 +154,11 @@ h3 {
   margin: 1.5rem 0 1.25rem;
 }
 
+.screenshots.wide {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 0;
+}
+
 .screenshots figure {
   display: flex;
   flex-direction: column;
@@ -172,6 +177,13 @@ h3 {
   font-size: 0.72rem;
   color: var(--text-dim);
   text-align: center;
+}
+
+.status {
+  border-left: 2px solid var(--yellow);
+  padding-left: 0.9rem;
+  color: var(--text-mid);
+  font-size: 0.88rem;
 }
 
 .source {
@@ -245,4 +257,5 @@ footer a { color: var(--text-dim); }
   html { font-size: 14px; }
   header { padding: 2.5rem 0 2rem; }
   .screenshots { gap: 0.5rem; }
+  .screenshots.wide { grid-template-columns: 1fr; }
 }
