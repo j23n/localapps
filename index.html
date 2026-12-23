@@ -12,7 +12,7 @@
 <header>
   <div class="prompt">$ ./localapps --info</div>
   <h1>Local Apps</h1>
-  <p class="tagline">three iOS apps for a local-first life</p>
+  <p class="tagline">three apps for a local-first life</p>
 </header>
 
 <main>
@@ -20,7 +20,8 @@
   <section id="why">
     <h2>why</h2>
     <p>I try not to use the cloud for my personal files. Not because I can't, but because I already have a setup on Linux that works: photos managed in digikam, contacts in khard, music in a folder on a hard drive. I know exactly where those files are. I can inspect them, back them up, and open them with any tool I choose ten years from now.</p>
-    <p>Cloud services are convenient until they change their pricing, shut down, or decide you've violated a policy. <code>.vcf</code> files, <code>.mp3</code> files, <code>.jpeg</code> and <code>.png</code> files with up-to-date metadata - these will still be readable long after any particular app stops existing. The apps on this site are the iOS end of that setup. No accounts, no syncing to someone else's server, no lock-in.</p>
+    <p>Cloud services are convenient until they change their pricing, shut down, or decide you've violated a policy. <code>.vcf</code> files, <code>.mp3</code> files, <code>.jpeg</code> and <code>.png</code> files with up-to-date metadata - these will still be readable long after any particular app stops existing. The apps on this site are the Apple end of that setup. No accounts, no lock-in.</p>
+    <p>LocalMusic goes about it a little differently. It imports your files into an encrypted library of its own, so that your devices can share songs and playlists through a folder that nobody else can read. The Mac app writes everything back out as ordinary files whenever you want.</p>
   </section>
 
   <section id="apps">
@@ -28,15 +29,29 @@
 
     <div class="app">
       <h3>LocalMusic</h3>
-      <p>A music player for files you own. Point it at a folder synced via Synctrain and it scans, indexes, and plays your library. No streaming, no recommendations, no accounts — just your music.</p>
+      <p>A music player for files you own, on iPhone, iPad and Mac. Import a folder, and LocalMusic keeps your songs, playlists and artwork in step on your devices, end-to-end encrypted. No streaming, no recommendations, no accounts — just your music.</p>
+      <p class="status">Unfinished: syncing between real devices and through a real iCloud Drive folder hasn't been tested yet, the format of the library can still change, and nobody outside has reviewed the encryption. Keep the files you import.</p>
       <ul>
-        <li>Search and filter your music files</li>
-        <li>Playlist support via <code>.m3u</code> files with relative paths</li>
-        <li>Full playback controls, background audio iOS integration</li>
-        <li>Lyrics display</li>
-        <li>Mini-player while browsing</li>
+        <li>MP3, M4A, AAC, WAV, AIFF, FLAC, CAF and Opus files, with their tags and artwork</li>
+        <li>Sync through a folder you choose, such as one in iCloud Drive or one that Syncthing keeps in step</li>
+        <li>Imports <code>.m3u</code>, <code>.m3u8</code> and <code>.pls</code> playlists; changes made on two devices merge</li>
+        <li>Lyrics from the files' tags, which scroll along when they're timed</li>
+        <li>Background audio, with controls on the lock screen and in Control Center</li>
+        <li>Every song on the device, or only the ones you play</li>
+        <li>Export of the whole library as audio files and <code>.m3u8</code> playlists, on the Mac</li>
       </ul>
-      <p class="desktop-companion">Desktop companion: <a href="https://codeberg.org/ravachol/kew">kew</a> — a terminal music player for Linux</p>
+      <p class="desktop-companion">Needs iOS 26, iPadOS 26 or macOS 26</p>
+      <p class="desktop-companion">On Linux: <a href="https://codeberg.org/ravachol/kew">kew</a> — a terminal music player, for the folder you import from</p>
+      <div class="screenshots wide">
+        <figure>
+          <a href="screenshots/localmusic-mac-library.jpg"><img src="screenshots/localmusic-mac-library.jpg" width="1088" height="741" alt="LocalMusic on a Mac: a sidebar with playlists, the list of songs, and the player below"></a>
+          <figcaption>Library on the Mac</figcaption>
+        </figure>
+        <figure>
+          <a href="screenshots/localmusic-mac-nowplaying.jpg"><img src="screenshots/localmusic-mac-nowplaying.jpg" width="1088" height="741" alt="LocalMusic on a Mac: artwork and scrolling lyrics of the song that's playing"></a>
+          <figcaption>Now Playing on the Mac</figcaption>
+        </figure>
+      </div>
       <div class="screenshots">
         <figure>
           <img src="screenshots/localmusic-library.jpg" alt="LocalMusic library view">
@@ -114,7 +129,8 @@
 
   <section id="stack">
     <h2>the stack</h2>
-    <p>All three apps share the same sync layer: <a href="https://syncthing.net/">Syncthing</a> on Linux and <a href="https://github.com/pixelspark/sushitrain">Synctrain</a> on iOS. Syncthing is a decentralized, open-source P2P sync tool - no relay server required on a local network, no account, no data leaving your machines. Synctrain is the excellent iOS client that makes it seamless on iPhone.</p>
+    <p>LocalGallery and LocalContacts share the same sync layer: <a href="https://syncthing.net/">Syncthing</a> on Linux and <a href="https://github.com/pixelspark/sushitrain">Synctrain</a> on iOS. Syncthing is a decentralized, open-source P2P sync tool - no relay server required on a local network, no account, no data leaving your machines. Synctrain is the excellent iOS client that makes it seamless on iPhone.</p>
+    <p>LocalMusic syncs with <a href="https://github.com/j23n/synckit">SyncKit</a>, which encrypts everything on the device before it goes into the folder you choose. That folder can be in iCloud Drive, or one that Syncthing keeps in step. Your devices hold the keys, and a recovery code gets you back in if you lose them all.</p>
     <table>
       <thead>
         <tr><th>tool</th><th>role</th><th>platform</th></tr>
@@ -122,6 +138,7 @@
       <tbody>
         <tr><td><a href="https://syncthing.net/">Syncthing</a></td><td>file sync daemon</td><td>Linux</td></tr>
         <tr><td><a href="https://github.com/pixelspark/sushitrain">Synctrain</a></td><td>file sync</td><td>iOS</td></tr>
+        <tr><td><a href="https://github.com/j23n/synckit">SyncKit</a></td><td>encrypted sync for LocalMusic</td><td>iOS, macOS</td></tr>
         <tr><td><a href="https://github.com/j23n/photo-tools">photo-tools</a></td><td>automatic photo tagging (RAM++, CLIP, OCR)</td><td>Linux</td></tr>
         <tr><td><a href="https://www.digikam.org/">digikam</a></td><td>photo management</td><td>Linux</td></tr>
         <tr><td><a href="https://github.com/lucc/khard">khard</a></td><td>vCard contacts manager</td><td>Linux</td></tr>
@@ -132,20 +149,25 @@
 
   <section id="privacy">
     <h2>privacy</h2>
-    <p>These apps collect no data. They make no network requests. There are no analytics, no crash reporters, no third-party SDKs of any kind.</p>
-    <p>All three apps read and write files in folders you choose on your device. File sync is handled by Synctrain at the OS level - the apps themselves are entirely unaware of the network.</p>
+    <p>These apps collect no data. They make no network requests of their own. There are no analytics, no ads and no third-party crash reporters.</p>
+    <p>LocalGallery and LocalContacts read and write files in folders you choose on your device. File sync is handled by Synctrain at the OS level - the apps themselves are entirely unaware of the network. LocalMusic reads the folder you import, and writes only encrypted files to its sync folder. iCloud Drive or Syncthing moves them between your devices.</p>
 
     <h3>data collected</h3>
-    <p>None.</p>
+    <p>None. LocalMusic can keep crash details and recent log entries on your device to help with a bug report. That's off by default, and nothing is sent unless you share it yourself.</p>
 
     <h3>network access</h3>
     <p>None. The apps do not initiate any network connections.</p>
 
-    <h3>third-party SDKs</h3>
-    <p>None. These apps have no external dependencies beyond Apple's own frameworks.</p>
+    <h3>what a sync folder gives away</h3>
+    <p>If LocalMusic's sync folder is in iCloud Drive, Apple stores its encrypted files. Whoever stores the folder can't read your songs, playlists or tags. They can see that the files belong to LocalMusic, about how many there are and how big, when they changed, and how many devices you use. Anyone who has both the folder and your recovery code can read everything.</p>
+
+    <h3>third-party code</h3>
+    <p>LocalGallery and LocalContacts have no external dependencies beyond Apple's own frameworks. LocalMusic uses SyncKit and the open-source libraries that come with it, such as <a href="https://automerge.org">Automerge</a> for merging and <a href="https://www.zetetic.net/sqlcipher/">SQLCipher</a> for the encrypted database. Their licenses are in the app.</p>
 
     <h3>data storage</h3>
-    <p>All data lives in files in the folder you designate. App preferences are stored in the iOS standard UserDefaults. Deleting the app removes preferences; your files remain in the folder you chose.</p>
+    <p>In LocalGallery and LocalContacts, all data lives in files in the folder you designate. Deleting the app removes its preferences; your files remain in the folder you chose.</p>
+    <p>LocalMusic keeps an encrypted copy of your songs in its own storage, and never changes the files you import. That library isn't part of the device's backups, and on iPhone and iPad it goes when you delete the app. So turn on sync, or keep your files.</p>
+    <p>App preferences are stored in the standard UserDefaults.</p>
 
     <h3>contact</h3>
     <p>Questions or comments? <a href="mailto:mail@j23n.com">mail@j23n.com</a></p>
