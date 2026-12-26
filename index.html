@@ -36,6 +36,7 @@
         <li>Sync through a folder you choose, such as one in iCloud Drive or one that Syncthing keeps in step</li>
         <li>Imports <code>.m3u</code>, <code>.m3u8</code> and <code>.pls</code> playlists; changes made on two devices merge</li>
         <li>Lyrics from the files' tags, which scroll along when they're timed</li>
+        <li>Finds out which song is playing around you, with Apple's ShazamKit</li>
         <li>Background audio, with controls on the lock screen and in Control Center</li>
         <li>Every song on the device, or only the ones you play</li>
         <li>Export of the whole library as audio files and <code>.m3u8</code> playlists</li>
@@ -157,14 +158,15 @@
 
   <section id="privacy">
     <h2>privacy</h2>
-    <p>These apps collect no data. They make no network requests of their own. There are no analytics, no ads and no third-party crash reporters.</p>
+    <p>These apps collect no data. They make no network requests of their own, except when you ask LocalMusic to recognize a song. There are no analytics, no ads and no third-party crash reporters.</p>
     <p>LocalGallery and LocalContacts read and write files in folders you choose on your device. File sync is handled by Synctrain at the OS level - the apps themselves are entirely unaware of the network. LocalMusic reads the folder you import, and writes only encrypted files to its sync folder. iCloud Drive or Syncthing moves them between your devices.</p>
 
     <h3>data collected</h3>
     <p>None. LocalMusic can keep crash details and recent log entries on your device to help with a bug report. That's off by default, and nothing is sent unless you share it yourself.</p>
 
     <h3>network access</h3>
-    <p>None. The apps do not initiate any network connections.</p>
+    <p>LocalGallery and LocalContacts don't initiate any network connections. LocalMusic does so only when you choose Recognize Music.</p>
+    <p>LocalMusic then listens through the microphone until it has an answer or you close the sheet. It sends a fingerprint of the sound to Shazam, which belongs to Apple, and downloads the song's cover from Apple. The recording stays on the device and isn't kept, and it can't be made from the fingerprint again. Neither the song nor its cover is saved.</p>
 
     <h3>what a sync folder gives away</h3>
     <p>If LocalMusic's sync folder is in iCloud Drive, Apple stores its encrypted files. Whoever stores the folder can't read your songs, playlists or tags. They can see that the files belong to LocalMusic, about how many there are and how big, when they changed, and how many devices you use. Anyone who has both the folder and your recovery code can read everything.</p>
