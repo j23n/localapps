@@ -38,7 +38,7 @@ Every app keeps copies of the three `claude/` files in `.apple-ci/claude/` and i
 | Project | XcodeGen from `project.yml` at the root. The Xcode project is never committed. |
 | Code layout | A Swift package for everything that isn't the interface, and `App/` for the app. The package builds and tests on Linux. |
 | Sync | SyncKit, pinned to one commit, the same in every app |
-| Sync store | iCloud: CloudKit's private database (`CloudKitObjectStore`). No app syncs through a folder. |
+| Sync store | iCloud: CloudKit's private database (`CloudKitObjectStore`). A folder that the person picks is the other choice (`SyncPlaceStore`). |
 | Local data | SyncKit's encrypted copy. SQLCipher for an app's own database. Bundled SQLite, read only, for content that ships with the app. |
 | Secrets | The Keychain, through SyncKit's `KeychainSecretStore`: readable after the first unlock, on this device only, not synchronized |
 | On-device intelligence | Apple's on-device model, and nothing when it's missing |
@@ -90,20 +90,21 @@ Every app keeps copies of the three `claude/` files in `.apple-ci/claude/` and i
 
 LocalMusic, LocalGallery, People and Last Monday have the same first launch, the same Sync screen and the same words. The screens are one library in SyncKit, `SyncKitUI`, which is being built: the apps drop their own when they move to it. An app passes in its name, icon and accent color, its word for its content, what is on this device, and its own options for the Sync screen.
 
-1. **The app holds the library.** It never asks where to keep it.
+1. **The app holds the library.** It never asks where to keep it. Where it syncs is another question.
 2. **The first launch has two buttons:** Get Started and Join Another Device. If iCloud already has a library, Join Another Device comes first.
 3. **Import copies files in, once.** It's offered where the library is empty and in Settings, never on the first launch or the Sync screen. A device that joins doesn't need to import.
 4. **Sync is off until the person turns it on.** After the first content is in, one card offers it. Not Now hides the card for good, and Settings keeps saying that sync is off.
-5. **Turning sync on is one screen:** save the recovery code, tick that it's saved, turn on.
+5. **Turning sync on is one screen:** save the recovery code, tick that it's saved, turn on. That goes through iCloud. Use Another Place, below it, lets the person choose a folder first.
 6. **Adding a device:** scan or type a code, choose what happens to the content already there, and compare a number on both devices.
 7. **Whatever needs the person is a card at the top of Sync.** The cards cover SyncKit's "What an app shows".
-8. **Without iCloud, the app works and says that it can't sync.** It never falls back to a folder. Test builds choose a folder with a launch argument.
+8. **iCloud comes first, and only the person chooses another place.** Without iCloud, the app works and says that it can't sync, and still offers a folder. It never goes to one by itself. Test builds choose a folder with a launch argument.
 
 One name for each action:
 
 | Name | What it does | Where |
 | --- | --- | --- |
 | Turn On Sync | Starts sync on the first device | Card in the library, Sync |
+| Use Another Place | Starts sync through a folder instead of iCloud | Sync |
 | Join Another Device | Adds this device to a library that already syncs | First launch, Sync |
 | Add a Device | Shows the code for a new device | Sync |
 | Use Recovery Code | Opens the library when no device is left | Join Another Device, Sync |
