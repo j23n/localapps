@@ -4,7 +4,7 @@ What j23n's apps share, in one place. A rule that has a home in another reposito
 
 | App | Repository | Sync |
 | --- | --- | --- |
-| LocalMusic | [localmusic](https://github.com/j23n/localmusic) | SyncKit |
+| Slipcase | [localmusic](https://github.com/j23n/localmusic) | SyncKit |
 | LocalGallery | [localgallery](https://github.com/j23n/localgallery) | SyncKit |
 | People | [people](https://github.com/j23n/people) | SyncKit |
 | Last Monday | [caniretireyet](https://github.com/j23n/caniretireyet) | SyncKit |
@@ -88,7 +88,7 @@ Every app keeps copies of the three `claude/` files in `.apple-ci/claude/` and i
 
 ## Sync setup
 
-LocalMusic, LocalGallery, People and Last Monday have the same first launch, the same Sync screen and the same words. The screens are one library in SyncKit, `SyncKitUI`, which is being built: the apps drop their own when they move to it. An app passes in its name, icon and accent color, its word for its content, what is on this device, and its own options for the Sync screen.
+Slipcase, LocalGallery, People and Last Monday have the same first launch, the same Sync screen and the same words. The screens are one library in SyncKit, `SyncKitUI`, which is being built: the apps drop their own when they move to it. An app passes in its name, icon and accent color, its word for its content, what is on this device, and its own options for the Sync screen.
 
 1. **The app holds the library.** It never asks where to keep it. Where it syncs is another question.
 2. **The first launch has two buttons:** Get Started and Join Another Device. If iCloud already has a library, Join Another Device comes first.
@@ -141,6 +141,6 @@ apple-ci's README and `claude/apps.md` get this rule, and what makes it work in 
 
 ## Not decided yet
 
-- **What an app does when something deleted comes back,** because another device edited it. SyncKit keeps it and the app says so. Today People and LocalGallery ask, Last Monday lists it with a button to remove it, and LocalMusic keeps it and says so. One behavior for all four is open.
+- **What an app does when something deleted comes back,** because another device edited it. SyncKit keeps it and the app says so. Today People and LocalGallery ask, Last Monday lists it with a button to remove it, and Slipcase keeps it and says so. One behavior for all four is open.
 - **Last Monday's license.** It is MIT. The other apps are MPL 2.0.
 - **In-app feedback in every app.** Today only Last Monday and Deletemeplease have FeedbackKit.
