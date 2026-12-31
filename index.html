@@ -21,7 +21,7 @@
     <h2>why</h2>
     <p>I try not to use the cloud for my personal files. Not because I can't, but because I already have a setup on Linux that works: photos managed in digikam, contacts in khard, music in a folder on a hard drive. I know exactly where those files are. I can inspect them, back them up, and open them with any tool I choose ten years from now.</p>
     <p>Cloud services are convenient until they change their pricing, shut down, or decide you've violated a policy. <code>.vcf</code> files, <code>.mp3</code> files, <code>.jpeg</code> and <code>.png</code> files with up-to-date metadata - these will still be readable long after any particular app stops existing. The apps on this site are the Apple end of that setup. No accounts, no lock-in.</p>
-    <p>Slipcase goes about it a little differently. It imports your files into an encrypted library of its own, so that your devices can share songs and playlists through a folder that nobody else can read. It writes everything back out as ordinary files whenever you want.</p>
+    <p>Slipcase goes about it a little differently. It imports your files into an encrypted library of its own, so that your devices can share songs and playlists through iCloud, a folder or a Nextcloud server without anyone else reading them. It writes everything back out as ordinary files whenever you want.</p>
   </section>
 
   <section id="apps">
@@ -30,10 +30,11 @@
     <div class="app">
       <h3>Slipcase</h3>
       <p>A music player for files you own, on iPhone, iPad and Mac. Import a folder, and Slipcase keeps your songs, playlists and artwork in step on your devices, end-to-end encrypted. No streaming, no recommendations, no accounts — just your music.</p>
-      <p class="status">Unfinished: syncing between real devices and through a real iCloud Drive folder hasn't been tested yet, the format of the library can still change, and nobody outside has reviewed the encryption. Keep the files you import.</p>
+      <p class="status">Unfinished: syncing between real devices, through any of the places below, hasn't been tested yet, the format of the library can still change, and nobody outside has reviewed the encryption. Keep the files you import.</p>
       <ul>
         <li>MP3, M4A, AAC, WAV, AIFF, FLAC, CAF and Opus files, with their tags and artwork</li>
-        <li>Sync through a folder you choose, such as one in iCloud Drive or one that Syncthing keeps in step</li>
+        <li>Sync through your iCloud, through a folder you choose, such as one that Syncthing keeps in step, or through your own Nextcloud</li>
+        <li>Sync is off until you turn it on, and everything is encrypted before it leaves the device</li>
         <li>Imports <code>.m3u</code>, <code>.m3u8</code> and <code>.pls</code> playlists; changes made on two devices merge</li>
         <li>Lyrics from the files' tags, which scroll along when they're timed</li>
         <li>Finds out which song is playing around you, with Apple's ShazamKit</li>
@@ -139,7 +140,7 @@
   <section id="stack">
     <h2>the stack</h2>
     <p>LocalGallery and LocalContacts share the same sync layer: <a href="https://syncthing.net/">Syncthing</a> on Linux and <a href="https://github.com/pixelspark/sushitrain">Synctrain</a> on iOS. Syncthing is a decentralized, open-source P2P sync tool - no relay server required on a local network, no account, no data leaving your machines. Synctrain is the excellent iOS client that makes it seamless on iPhone.</p>
-    <p>Slipcase syncs with <a href="https://github.com/j23n/synckit">SyncKit</a>, which encrypts everything on the device before it goes into the folder you choose. That folder can be in iCloud Drive, or one that Syncthing keeps in step. Your devices hold the keys, and a recovery code gets you back in if you lose them all.</p>
+    <p>Slipcase syncs with <a href="https://github.com/j23n/synckit">SyncKit</a>, which encrypts everything on the device before it goes anywhere. It syncs through your iCloud unless you choose another place: a folder, such as one in iCloud Drive or one that Syncthing keeps in step, or your Nextcloud. Your devices hold the keys, and a recovery code gets you back in if you lose them all.</p>
     <table>
       <thead>
         <tr><th>tool</th><th>role</th><th>platform</th></tr>
@@ -158,18 +159,19 @@
 
   <section id="privacy">
     <h2>privacy</h2>
-    <p>These apps collect no data. They make no network requests of their own, except when you ask Slipcase to recognize a song. There are no analytics, no ads and no third-party crash reporters.</p>
-    <p>LocalGallery and LocalContacts read and write files in folders you choose on your device. File sync is handled by Synctrain at the OS level - the apps themselves are entirely unaware of the network. Slipcase reads the folder you import, and writes only encrypted files to its sync folder. iCloud Drive or Syncthing moves them between your devices.</p>
+    <p>These apps collect no data. They make no network requests of their own, except when Slipcase syncs, once you turn that on, and when you ask it to recognize a song. There are no analytics, no ads and no third-party crash reporters.</p>
+    <p>LocalGallery and LocalContacts read and write files in folders you choose on your device. File sync is handled by Synctrain at the OS level - the apps themselves are entirely unaware of the network. Slipcase reads the folder you import. When sync is on, it sends only encrypted data to the place you choose: your iCloud, a folder or your Nextcloud.</p>
 
     <h3>data collected</h3>
     <p>None. The apps have no crash reporting of their own. Apple passes crash reports on to the developer only if you share them in your device's settings, or if you test an app through TestFlight.</p>
 
     <h3>network access</h3>
-    <p>LocalGallery and LocalContacts don't initiate any network connections. Slipcase does so only when you choose Recognize Music.</p>
-    <p>Slipcase then listens through the microphone until it has an answer or you close the sheet. It sends a fingerprint of the sound to Shazam, which belongs to Apple, and downloads the song's cover from Apple. The recording stays on the device and isn't kept, and it can't be made from the fingerprint again. Neither the song nor its cover is saved.</p>
+    <p>LocalGallery and LocalContacts don't initiate any network connections. Slipcase does so for two things: sync, once you turn it on, and Recognize Music, each time you choose it.</p>
+    <p>Sync goes to one place, which you choose. With iCloud, Slipcase talks to Apple's servers. With Nextcloud, it talks to the server whose address you type, and tells it the name of your device. You sign in on the server's own page, and Slipcase gets a password of its own. That password opens all your files there, not only Slipcase's folder. It's kept in the device's Keychain, and deleted on the server when sync goes elsewhere. With a folder, Slipcase only reads and writes files, and iCloud Drive, Syncthing or whichever app owns the folder moves them.</p>
+    <p>For Recognize Music, Slipcase listens through the microphone until it has an answer or you close the sheet. It sends a fingerprint of the sound to Shazam, which belongs to Apple, and downloads the song's cover from Apple. The recording stays on the device and isn't kept, and it can't be made from the fingerprint again. Neither the song nor its cover is saved.</p>
 
-    <h3>what a sync folder gives away</h3>
-    <p>If Slipcase's sync folder is in iCloud Drive, Apple stores its encrypted files. Whoever stores the folder can't read your songs, playlists or tags. They can see that the files belong to Slipcase, about how many there are and how big, when they changed, and how many devices you use. Anyone who has both the folder and your recovery code can read everything.</p>
+    <h3>what sync gives away</h3>
+    <p>Whoever stores the encrypted files, such as Apple for iCloud or whoever runs your Nextcloud server, can't read your songs, playlists or tags. They can see that the files belong to Slipcase, about how many there are and how big, when they changed, and how many devices you use. Anyone who has both those files and your recovery code can read everything.</p>
 
     <h3>third-party code</h3>
     <p>LocalGallery and LocalContacts have no external dependencies beyond Apple's own frameworks. Slipcase uses SyncKit and the open-source libraries that come with it, such as <a href="https://automerge.org">Automerge</a> for merging and <a href="https://www.zetetic.net/sqlcipher/">SQLCipher</a> for the encrypted database. Their licenses are in the app.</p>
